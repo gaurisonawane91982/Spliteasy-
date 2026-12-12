@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 function App() {
@@ -9,52 +9,149 @@ function App() {
   const [description, setDescription] = useState('')
   const [amount, setAmount] = useState('')
   const [paidBy, setPaidBy] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  // Load people and expenses from MongoDB
+useEffect(() => {
+  async function fetchData() {
+    try {
+      setLoading(true)
+      setError('')
+
+      const peopleResponse = await fetch('http://localhost:5000/api/people')
+      const expensesResponse = await fetch('http://localhost:5000/api/expenses')
+
+      if (!peopleResponse.ok || !expensesResponse.ok) {
+        throw new Error('Unable to load data from server')
+      }
+
+      const peopleData = await peopleResponse.json()
+      const expensesData = await expensesResponse.json()
+
+      setPeople(peopleData.map(person => person.name))
+
+      setExpenses(expensesData.map(expense => ({
+        id: expense._id,
+        description: expense.description,
+        amount: expense.amount,
+        paidBy: expense.paidBy
+      })))
+
+    } catch (error) {
+      console.error('Error loading data:', error)
+      setError('Could not connect to the server. Please try again.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  fetchData()
+}, [])
 
   // Add a friend
-  function addPerson(e) {
-    e.preventDefault()
+ async function addPerson(e) {
+  e.preventDefault()
 
-    const name = newPerson.trim()
+  const name = newPerson.trim()
 
-    if (!name) return
-    if (people.length >= 6) {
-      alert('Maximum 6 people allowed')
-      return
-    }
-    if (people.some(person => person.toLowerCase() === name.toLowerCase())) {
-      alert('This person is already added')
-      return
-    }
+  if (!name) return
 
-    setPeople([...people, name])
-    setNewPerson('')
+  if (people.length >= 6) {
+    alert('Maximum 6 people allowed')
+    return
   }
 
-  // Add an expense
-  function addExpense(e) {
-    e.preventDefault()
+  if (people.some(person => person.toLowerCase() === name.toLowerCase())) {
+    alert('This person is already added')
+    return
+  }
 
-    if (!description.trim() || Number(amount) <= 0 || !paidBy) {
-      alert('Please enter valid expense details')
+  try {
+    const response = await fetch('http://localhost:5000/api/people', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ name })
+    })
+
+    const data = await response.json()
+
+    if (!response.ok) {
+      alert(data.message || 'Could not add friend')
       return
     }
 
-    const newExpense = {
-      id: Date.now(),
-      description: description.trim(),
-      amount: Number(amount),
-      paidBy: paidBy
+    setPeople([...people, data.name])
+    setNewPerson('')
+
+  } catch (error) {
+    console.error(error)
+    alert('Could not connect to the server')
+  }
+}
+  // Add an expense
+  async function addExpense(e) {
+  e.preventDefault()
+
+  if (!description.trim() || Number(amount) <= 0 || !paidBy) {
+    alert('Please enter valid expense details')
+    return
+  }
+
+  try {
+    const response = await fetch('http://localhost:5000/api/expenses', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        description: description.trim(),
+        amount: Number(amount),
+        paidBy: paidBy
+      })
+    })
+
+    const data = await response.json()
+
+    if (!response.ok) {
+      alert(data.message || 'Could not add expense')
+      return
     }
 
-    setExpenses([...expenses, newExpense])
+    setExpenses([...expenses, {
+      id: data._id,
+      description: data.description,
+      amount: data.amount,
+      paidBy: data.paidBy
+    }])
+
     setDescription('')
     setAmount('')
-  }
 
-  // Delete an expense
-  function deleteExpense(id) {
-    setExpenses(expenses.filter(expense => expense.id !== id))
+  } catch (error) {
+    console.error(error)
+    alert('Could not connect to the server')
   }
+}
+  async function deleteExpense(id) {
+  try {
+    const response = await fetch(`http://localhost:5000/api/expenses/${id}`, {
+      method: 'DELETE'
+    })
+
+    if (!response.ok) {
+      alert('Could not delete expense')
+      return
+    }
+
+    setExpenses(expenses.filter(expense => expense.id !== id))
+
+  } catch (error) {
+    console.error(error)
+    alert('Could not connect to the server')
+  }
+}
 
   // Calculate totals
   const totalSpent = expenses.reduce(
@@ -80,6 +177,9 @@ function App() {
 
   return (
     <div className="app">
+            {loading && <p>Loading your SplitEasy data...</p>}
+
+      {error && <p className="error-message">{error}</p>}
       <header>
         <h1>SplitEasy 💸</h1>
         <p>Split expenses. Share memories. Stay friends.</p>
