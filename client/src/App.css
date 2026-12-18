@@ -1,5 +1,7 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Pacifico&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+/* GLOBAL */
 
 * {
   margin: 0;
@@ -7,96 +9,103 @@
   box-sizing: border-box;
 }
 
+:root {
+  --primary: #b76e8e;
+  --primary-dark: #985271;
+  --primary-light: #f8eaf0;
+  --lavender: #8d79b8;
+  --lavender-light: #f0ebf8;
+  --background: #f8f7fa;
+  --surface: #ffffff;
+  --text: #292735;
+  --muted: #85818e;
+  --border: #ece9ef;
+  --success: #368b70;
+  --success-bg: #eaf6f0;
+  --danger: #d56d7b;
+  --danger-bg: #fff0f1;
+  --shadow: 0 4px 20px rgba(45, 35, 55, 0.045);
+}
+
 body {
-  font-family: 'Nunito', sans-serif;
-  background: #fff5f7;
-  color: #493746;
+  font-family: 'DM Sans', 'Nunito', sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
 }
 
 .app {
   min-height: 100vh;
-  overflow: hidden;
+  background: var(--background);
 }
 
 /* HEADER */
 
 header {
-  background: linear-gradient(135deg, #ffb6c9, #f7a8c5, #d9b7f7);
-  color: #613e5b;
+  background: var(--surface);
+  color: var(--text);
   text-align: center;
-  padding: 55px 20px 75px;
-  position: relative;
-  overflow: hidden;
+  padding: 35px 20px;
+  border-bottom: 1px solid var(--border);
 }
 
 header::before,
 header::after {
-  content: '♡';
-  position: absolute;
-  color: rgba(255,255,255,0.6);
-  font-size: 110px;
-  animation: float 5s ease-in-out infinite;
-}
-
-header::before {
-  left: 8%;
-  top: 10px;
-}
-
-header::after {
-  right: 10%;
-  bottom: 0;
-  animation-delay: 1s;
+  display: none;
 }
 
 header h1 {
-  font-family: 'Pacifico', cursive;
-  font-size: 46px;
-  font-weight: 400;
-  margin-bottom: 12px;
-  position: relative;
-  animation: fadeDown 0.8s ease;
+  font-family: 'Nunito', sans-serif;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: var(--primary-dark);
+  margin-bottom: 5px;
 }
 
 header p {
-  font-size: 16px;
-  color: #744d69;
-  position: relative;
-  animation: fadeUp 1s ease;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 /* MAIN */
 
 main {
   width: 92%;
-  max-width: 1000px;
-  margin: -35px auto 45px;
+  max-width: 1050px;
+  margin: 35px auto 50px;
   position: relative;
 }
 
 /* CARDS */
 
 .card {
-  background: rgba(255,255,255,0.95);
+  background: var(--surface);
   padding: 28px;
-  margin-bottom: 23px;
-  border: 1px solid #ffe0e9;
-  border-radius: 23px;
-  box-shadow: 0 9px 28px rgba(219, 137, 169, 0.12);
-  animation: fadeUp 0.7s ease both;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.4s ease both;
+  transition: box-shadow 0.25s ease;
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 32px rgba(219, 137, 169, 0.19);
+  box-shadow: 0 7px 25px rgba(45, 35, 55, 0.07);
 }
 
 .card h2 {
-  font-size: 21px;
-  font-weight: 900;
-  color: #a34d79;
-  margin-bottom: 22px;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 20px;
+  letter-spacing: -0.3px;
+}
+
+.card > p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
 }
 
 /* FORMS */
@@ -111,52 +120,50 @@ input,
 select {
   flex: 1;
   min-width: 150px;
-  padding: 14px 16px;
-  border: 1.5px solid #f6d5e1;
-  border-radius: 13px;
-  background: #fff9fb;
-  color: #493746;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fcfbfd;
+  color: var(--text);
   font-family: inherit;
   font-size: 14px;
   outline: none;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
 }
 
 input::placeholder {
-  color: #b69aa9;
-  opacity: 1;
+  color: #aaa5b1;
 }
 
 input:focus,
 select:focus {
-  border-color: #e98caf;
+  border-color: var(--primary);
   background: white;
-  box-shadow: 0 0 0 4px rgba(233, 140, 175, 0.15);
+  box-shadow: 0 0 0 3px rgba(183, 110, 142, 0.10);
 }
 
 /* BUTTONS */
 
 button {
-  background: linear-gradient(135deg, #ef8eb2, #d78cce);
+  background: var(--primary);
   color: white;
   border: none;
-  padding: 13px 21px;
-  border-radius: 13px;
+  padding: 12px 20px;
+  border-radius: 10px;
   font-family: inherit;
   font-size: 14px;
-  font-weight: 900;
+  font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 5px 12px rgba(224, 139, 178, 0.2);
-  transition: transform 0.25s, box-shadow 0.25s;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 button:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 9px 18px rgba(224, 139, 178, 0.3);
+  background: var(--primary-dark);
+  transform: translateY(-1px);
 }
 
 button:active {
-  transform: scale(0.96);
+  transform: scale(0.98);
 }
 
 button:disabled {
@@ -170,28 +177,21 @@ button:disabled {
 .people-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin: 22px 0 15px;
+  gap: 10px;
+  margin: 20px 0 12px;
 }
 
 .person {
-  background: #fff0f5;
-  color: #b65c86;
-  border: 1px solid #f9d5e2;
-  padding: 11px 18px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border: 1px solid #f0dce5;
+  padding: 8px 15px;
   border-radius: 30px;
-  font-size: 14px;
-  font-weight: 900;
-  animation: popIn 0.4s ease both;
-}
-
-.card > p {
-  color: #ae94a3;
   font-size: 13px;
-  margin-top: 14px;
+  font-weight: 700;
 }
 
-/* EXPENSES */
+/* EXPENSES AND BALANCES */
 
 .expense-item,
 .balance-item {
@@ -199,10 +199,8 @@ button:disabled {
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-  padding: 18px 0;
-  border-bottom: 1px solid #f9e9ef;
-  animation: fadeUp 0.4s ease both;
-  transition: background 0.2s;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .expense-item:last-child,
@@ -212,15 +210,16 @@ button:disabled {
 
 .expense-item strong,
 .balance-item strong {
-  color: #694b61;
-  font-size: 15px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .expense-item p,
 .balance-item p {
-  color: #b69aa9;
+  color: var(--muted);
   font-size: 13px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .expense-actions {
@@ -230,23 +229,24 @@ button:disabled {
 }
 
 .expense-actions strong {
-  color: #bd6590;
-  font-size: 16px;
+  color: var(--primary-dark);
+  font-size: 15px;
+  white-space: nowrap;
 }
 
-/* DELETE */
+/* DELETE BUTTON */
 
 .delete-btn {
-  background: #fff0f1;
-  color: #e56f80;
+  background: var(--danger-bg);
+  color: var(--danger);
   padding: 9px 13px;
   font-size: 12px;
   box-shadow: none;
 }
 
 .delete-btn:hover {
-  background: #ffe0e5;
-  box-shadow: none;
+  background: #ffe1e4;
+  color: #bb4e60;
 }
 
 /* SUMMARY */
@@ -254,143 +254,133 @@ button:disabled {
 .summary {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 17px;
+  gap: 16px;
 }
 
 .summary div {
-  background: linear-gradient(135deg, #fff0f5, #ffe5ed);
-  padding: 24px;
-  border: 1px solid #f9dce6;
-  border-radius: 18px;
-  transition: transform 0.3s;
+  background: var(--primary-light);
+  padding: 23px;
+  border: 1px solid #f0dce5;
+  border-radius: 14px;
+  transition: transform 0.2s ease;
 }
 
 .summary div:last-child {
-  background: linear-gradient(135deg, #f5eaff, #eee1ff);
-  border-color: #ead9fa;
+  background: var(--lavender-light);
+  border-color: #e6def2;
 }
 
 .summary div:hover {
-  transform: scale(1.03);
+  transform: translateY(-3px);
 }
 
 .summary p {
-  color: #a77c94;
-  font-size: 14px;
-  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
 }
 
 .summary h3 {
-  color: #bf6591;
-  font-size: 29px;
+  color: var(--primary-dark);
+  font-size: 27px;
   font-weight: 900;
 }
 
 .summary div:last-child h3 {
-  color: #9568c4;
+  color: var(--lavender);
 }
 
-/* BALANCES */
+/* BALANCE STATUS */
 
 .positive,
 .negative {
-  padding: 9px 13px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 900;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
   text-align: right;
 }
 
 .positive {
-  color: #359b78;
-  background: #e8f8ef;
+  color: var(--success);
+  background: var(--success-bg);
 }
 
 .negative {
-  color: #df7083;
-  background: #fff0f2;
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+/* ERROR MESSAGES */
+
+.error-message {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border: 1px solid #f5d9de;
+  padding: 11px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  margin-top: 12px;
 }
 
 /* FOOTER */
 
 footer {
   text-align: center;
-  padding: 28px 15px;
-  background: #fff;
-  color: #bd8ba5;
-  font-size: 13px;
-  border-top: 1px solid #f9e5ed;
+  padding: 25px 15px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
 }
 
 /* ANIMATIONS */
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0) rotate(-8deg);
-  }
-  50% {
-    transform: translateY(-15px) rotate(8deg);
-  }
-}
-
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-@keyframes fadeDown {
-  from {
-    opacity: 0;
-    transform: translateY(-18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* FOCUS ACCESSIBILITY */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(183, 110, 142, 0.25);
+  outline-offset: 2px;
 }
 
-@keyframes popIn {
-  from {
-    opacity: 0;
-    transform: scale(0.85);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* MOBILE */
+/* MOBILE RESPONSIVENESS */
 
 @media (max-width: 650px) {
   header {
-    padding: 40px 15px 60px;
+    padding: 27px 15px;
   }
 
   header h1 {
-    font-size: 34px;
+    font-size: 28px;
   }
 
   main {
     width: 94%;
+    margin: 24px auto 35px;
   }
 
   .card {
     padding: 20px;
-    border-radius: 18px;
+    border-radius: 14px;
+  }
+
+  .card h2 {
+    font-size: 17px;
   }
 
   .form {
@@ -402,6 +392,10 @@ footer {
     width: 100%;
   }
 
+  .form button {
+    width: 100%;
+  }
+
   .summary {
     grid-template-columns: 1fr;
   }
@@ -409,10 +403,435 @@ footer {
   .expense-item,
   .balance-item {
     align-items: flex-start;
+    flex-wrap: wrap;
   }
 
   .expense-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .positive,
+  .negative {
+    text-align: left;
+  }
+
+  button {
+    padding: 11px 16px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}/* GROUPS DASHBOARD HEADING */
+
+.groups-page {
+  margin-top: 35px;
+}
+
+.dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.dashboard-eyebrow {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.dashboard-heading h1 {
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: -0.8px;
+  color: var(--text);
+}
+
+.dashboard-subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+@media (max-width: 650px) {
+  .dashboard-heading h1 {
+    font-size: 24px;
+  }
+
+  .dashboard-subtitle {
+    font-size: 13px;
+  }
+}
+/* DASHBOARD SECTION DESCRIPTIONS */
+
+.section-description {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -13px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.groups-page .card {
+  padding: 30px;
+}
+
+.groups-page .card h2 {
+  margin-bottom: 17px;
+}
+
+.groups-page .card:first-of-type {
+  border-top: 3px solid var(--primary);
+}
+
+.groups-page .card:last-of-type {
+  border-top: 3px solid var(--lavender);
+}
+/* GROUP LIST DESIGN */
+
+.groups-page .expense-item {
+  background: #fcfbfd;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 12px;
+  transition: all 0.2s ease;
+}
+
+.groups-page .expense-item:hover {
+  background: white;
+  border-color: #e8d5df;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.groups-page .expense-item strong {
+  font-size: 15px;
+}
+
+.groups-page .expense-item p {
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.groups-page .expense-actions button:first-child {
+  background: var(--lavender);
+}
+
+.groups-page .expense-actions button:first-child:hover {
+  background: #7762a5;
+}
+/* GROUP COUNT */
+
+.groups-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.groups-title-row .section-description {
+  margin-bottom: 0;
+}
+
+.group-count {
+  background: var(--lavender-light);
+  color: var(--lavender);
+  border: 1px solid #e6def2;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (max-width: 450px) {
+  .groups-title-row {
     flex-direction: column;
-    align-items: flex-end;
+  }
+}
+/* CREATE GROUP FORM */
+
+.groups-page .form {
+  align-items: center;
+  gap: 14px;
+}
+
+.groups-page .form input {
+  min-height: 47px;
+}
+
+.groups-page .form button {
+  min-height: 47px;
+  padding: 12px 24px;
+  white-space: nowrap;
+  background: var(--primary);
+}
+
+.groups-page .form button:hover {
+  background: var(--primary-dark);
+}
+
+.groups-page .form > p {
+  width: 100%;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 0;
+}
+
+@media (max-width: 650px) {
+  .groups-page .form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .groups-page .form input,
+  .groups-page .form button {
+    width: 100%;
+  }
+}
+/* GROUP EXPENSES DASHBOARD */
+
+.group-expenses-page {
+  width: 92%;
+  max-width: 1050px;
+  margin: 35px auto 50px;
+}
+
+.group-expenses-page .card {
+  margin-bottom: 22px;
+}
+
+.group-expenses-page .card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.group-expenses-page .expense-item {
+  background: #fcfbfd;
+  border-radius: 12px;
+  padding: 17px;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+}
+
+.group-expenses-page .summary {
+  margin-top: 12px;
+}
+
+.group-expenses-page .balance-item {
+  padding: 18px 5px;
+}
+
+@media (max-width: 650px) {
+  .group-expenses-page {
+    width: 94%;
+    margin: 24px auto 35px;
+  }
+}
+/* GROUP FINANCIAL SUMMARY */
+
+.group-expenses-page .summary > div {
+  padding: 26px;
+  border-radius: 15px;
+  border: 1px solid #f0dce5;
+}
+
+.group-expenses-page .summary > div:first-child {
+  background: #fbf0f4;
+}
+
+.group-expenses-page .summary > div:last-child {
+  background: #f3eff9;
+}
+
+.group-expenses-page .summary p {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.group-expenses-page .summary h3 {
+  font-size: 30px;
+  letter-spacing: -0.8px;
+}
+
+.group-expenses-page .summary > div:first-child h3 {
+  color: var(--primary-dark);
+}
+
+.group-expenses-page .summary > div:last-child h3 {
+  color: var(--lavender);
+}
+/* BALANCE SECTION */
+
+.group-expenses-page .balance-item {
+  background: #fcfbfd;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 17px;
+  margin-top: 12px;
+  transition: all 0.2s ease;
+}
+
+.group-expenses-page .balance-item:hover {
+  background: white;
+  border-color: #e8d5df;
+  transform: translateY(-2px);
+}
+
+.group-expenses-page .balance-item strong {
+  font-size: 15px;
+}
+
+.group-expenses-page .positive,
+.group-expenses-page .negative {
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+/* ADD EXPENSE FORM */
+
+.group-expenses-page .section-description {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -10px;
+  margin-bottom: 20px;
+}
+
+.group-expenses-page .form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.group-expenses-page .form input,
+.group-expenses-page .form select {
+  min-height: 48px;
+  background: #fcfbfd;
+  border-radius: 10px;
+}
+
+.group-expenses-page .form button {
+  min-height: 48px;
+  padding: 12px 24px;
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  .group-expenses-page .form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .group-expenses-page .form input,
+  .group-expenses-page .form select,
+  .group-expenses-page .form button {
+    width: 100%;
+  }
+}
+/* EXPENSE HISTORY */
+
+.group-expenses-page .expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  margin-top: 12px;
+  background: #fcfbfd;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.group-expenses-page .expense-item:hover {
+  background: white;
+  border-color: #e8d5df;
+  box-shadow: var(--shadow);
+}
+
+.group-expenses-page .expense-item strong {
+  font-size: 15px;
+}
+
+.group-expenses-page .expense-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.group-expenses-page .expense-actions strong {
+  color: var(--primary-dark);
+  font-size: 16px;
+}
+
+@media (max-width: 500px) {
+  .group-expenses-page .expense-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .group-expenses-page .expense-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+/* GROUP OVERVIEW HEADER */
+
+.group-expenses-page .group-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.group-header-content h1 {
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: -0.7px;
+}
+
+.group-members {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.group-members-badge {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border: 1px solid #f0dce5;
+  padding: 9px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (max-width: 500px) {
+  .group-expenses-page .group-header-content {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .group-header-content h1 {
+    font-size: 23px;
   }
 }
