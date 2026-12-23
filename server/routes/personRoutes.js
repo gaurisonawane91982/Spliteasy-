@@ -4,7 +4,7 @@ const router = express.Router();
 
 const Person = require("../models/Person");
 const Expense = require("../models/Expense");
-
+const authMiddleware = require("../middleware/authMiddleware");
 // GET all people
 router.get("/", async (req, res) => {
     try {
@@ -16,7 +16,7 @@ router.get("/", async (req, res) => {
 });
 
 
-router.post("/", async (req, res) => {
+router.post("/", authMiddleware, async (req, res) => {
     try {
         const { name } = req.body;
 

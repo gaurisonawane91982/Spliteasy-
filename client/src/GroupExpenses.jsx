@@ -1,6 +1,8 @@
 
 import { useState, useEffect } from "react";
 import { apiRequest } from "./api";
+import SettleUp from "./SettleUp";
+
 
 function GroupExpenses({ group, onBack }) {
   const [expenses, setExpenses] = useState([]);
@@ -9,6 +11,7 @@ function GroupExpenses({ group, onBack }) {
   const [paidBy, setPaidBy] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [showSettleUp, setShowSettleUp] = useState(false);
 
   const [editingExpenseId, setEditingExpenseId] = useState(null);
   const [editDescription, setEditDescription] = useState("");
@@ -139,7 +142,14 @@ function GroupExpenses({ group, onBack }) {
       balance: paid - equalShare,
     };
   }
-
+if (showSettleUp) {
+  return (
+    <SettleUp
+      group={group}
+      onBack={() => setShowSettleUp(false)}
+    />
+  );
+}
   return (
     <main className="group-expenses-page">
       <section className="card">
@@ -159,6 +169,12 @@ function GroupExpenses({ group, onBack }) {
           <span className="group-members-badge">
             {group.members.length} Members
           </span>
+          <button
+  type="button"
+  onClick={() => setShowSettleUp(true)}
+>
+  💰 Settle Up
+</button>
         </div>
       </section>
 

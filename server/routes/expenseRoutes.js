@@ -3,22 +3,55 @@ const express = require("express");
 const router = express.Router();
 
 const Expense = require("../models/Expense");
-const Person = require("../models/Person");
+const Group = require("../models/Group");
+const authMiddleware = require("../middleware/authMiddleware");
 
-// GET all expenses
-router.get("/", async (req, res) => {
+// GET all expenses of a group
+router.get("/:id/expenses", authMiddleware, async (req, res) => {
     try {
-        const expenses = await Expense.find().sort({ date: -1 });
+        const group = await Group.findOne({
+            _id: req.params.id,
+            owner: req.user.id
+        });
+
+        if (!group) {
+            return res.status(404).json({
+                message: "Group not found"
+            });
+        }
+
+        const expenses = await Expense.find({
+            group: group._id
+        }).sort({ date: -1 });
+
         res.status(200).json(expenses);
+
     } catch (error) {
+        if (error.name === "CastError") {
+            return res.status(404).json({
+                message: "Group not found"
+            });
+        }
+
         res.status(500).json({ message: error.message });
     }
 });
 
-
-router.post("/", async (req, res) => {
+// ADD an expense
+router.post("/:id/expenses", authMiddleware, async (req, res) => {
     try {
         const { description, amount, paidBy } = req.body;
+
+        const group = await Group.findOne({
+            _id: req.params.id,
+            owner: req.user.id
+        });
+
+        if (!group) {
+            return res.status(404).json({
+                message: "Group not found"
+            });
+        }
 
         if (!description || !description.trim()) {
             return res.status(400).json({
@@ -32,21 +65,18 @@ router.post("/", async (req, res) => {
             });
         }
 
-        const person = await Person.findOne({ name: paidBy });
-
-        if (!person) {
+        if (!paidBy || !group.members.includes(paidBy)) {
             return res.status(400).json({
-                message: "Person does not exist"
+                message: "Paid by must be a group member"
             });
         }
 
-        const expense = new Expense({
-            description,
+        const expense = await Expense.create({
+            description: description.trim(),
             amount,
-            paidBy
+            paidBy,
+            group: group._id
         });
-
-        await expense.save();
 
         res.status(201).json(expense);
 
@@ -55,10 +85,21 @@ router.post("/", async (req, res) => {
     }
 });
 
-
-router.put("/:id", async (req, res) => {
+// EDIT an expense
+router.put("/:id/expenses/:expenseId", authMiddleware, async (req, res) => {
     try {
         const { description, amount, paidBy } = req.body;
+
+        const group = await Group.findOne({
+            _id: req.params.id,
+            owner: req.user.id
+        });
+
+        if (!group) {
+            return res.status(404).json({
+                message: "Group not found"
+            });
+        }
 
         if (!description || !description.trim()) {
             return res.status(400).json({
@@ -72,19 +113,16 @@ router.put("/:id", async (req, res) => {
             });
         }
 
-        const person = await Person.findOne({ name: paidBy });
-
-        if (!person) {
+        if (!paidBy || !group.members.includes(paidBy)) {
             return res.status(400).json({
-                message: "Person does not exist"
+                message: "Paid by must be a group member"
             });
         }
 
-        const expense = await Expense.findByIdAndUpdate(
-            req.params.id,
-            { description, amount, paidBy },
-            { new: true, runValidators: true }
-        );
+        const expense = await Expense.findOne({
+            _id: req.params.expenseId,
+            group: group._id
+        });
 
         if (!expense) {
             return res.status(404).json({
@@ -92,12 +130,58 @@ router.put("/:id", async (req, res) => {
             });
         }
 
+        expense.description = description.trim();
+        expense.amount = amount;
+        expense.paidBy = paidBy;
+
+        await expense.save();
+
         res.status(200).json(expense);
 
     } catch (error) {
         if (error.name === "CastError") {
             return res.status(404).json({
-                message: "Invalid expense ID"
+                message: "Expense not found"
+            });
+        }
+
+        res.status(500).json({ message: error.message });
+    }
+});
+
+// DELETE an expense
+router.delete("/:id/expenses/:expenseId", authMiddleware, async (req, res) => {
+    try {
+        const group = await Group.findOne({
+            _id: req.params.id,
+            owner: req.user.id
+        });
+
+        if (!group) {
+            return res.status(404).json({
+                message: "Group not found"
+            });
+        }
+
+        const expense = await Expense.findOneAndDelete({
+            _id: req.params.expenseId,
+            group: group._id
+        });
+
+        if (!expense) {
+            return res.status(404).json({
+                message: "Expense not found"
+            });
+        }
+
+        res.status(200).json({
+            message: "Expense deleted successfully"
+        });
+
+    } catch (error) {
+        if (error.name === "CastError") {
+            return res.status(404).json({
+                message: "Expense not found"
             });
         }
 

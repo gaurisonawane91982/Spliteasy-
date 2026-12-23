@@ -4,15 +4,22 @@ const mongoose = require("mongoose");
 const expenseSchema = new mongoose.Schema({
     description: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     },
     amount: {
         type: Number,
         required: true,
-        min: 0.01
+        min: [0.01, "Amount must be greater than 0"]
     },
     paidBy: {
         type: String,
+        required: true,
+        trim: true
+    },
+    group: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Group",
         required: true
     },
     date: {
